@@ -1,0 +1,93 @@
+# Requisitos
+
+Antes de empezar necesitas una cuenta de GitHub, el software instalado y RStudio conectado con GitHub. Haz este capítulo **antes de la clase**: la instalación puede tardar.
+
+## Cuenta de GitHub
+
+Crea una cuenta en <https://github.com/>.
+
+::: {.callout-important}
+Elige tu **nombre de usuario** con cuidado: formará parte de la dirección de tu página web (`https://usuario.github.io/`). Usa algo profesional, por ejemplo tu nombre y apellido (`EveliaCoss`).
+:::
+
+## Instalar R, RStudio y Git
+
+1. **R**: descárgalo de [CRAN](https://cran.r-project.org/).
+2. **RStudio**: descárgalo de [Posit](https://posit.co/download/rstudio-desktop/).
+3. **Git**:
+   - **Windows**: instala [Git for Windows](https://git-scm.com/download/win) con las opciones por defecto.
+   - **macOS**: abre la Terminal y ejecuta `xcode-select --install`.
+   - **Linux (Ubuntu/Debian)**: `sudo apt install git`.
+
+Comprueba que Git quedó instalado abriendo la pestaña **Terminal** de RStudio:
+
+```bash
+git --version
+```
+
+Si RStudio no encuentra Git, ve a *Tools* > *Global Options* > *Git/SVN* y en *Git executable* selecciona la ruta de Git. Reinicia RStudio.
+
+## Presentarte con Git
+
+Git registra quién hizo cada cambio. Dile tu nombre y el **correo con el que te registraste en GitHub**. Desde la consola de R:
+
+```r
+install.packages("usethis")
+usethis::use_git_config(user.name = "Tu Nombre", user.email = "tu_correo@ejemplo.com")
+```
+
+O desde la Terminal:
+
+```bash
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu_correo@ejemplo.com"
+```
+
+## Conectar RStudio con GitHub por SSH
+
+SSH permite que tu computadora suba cambios a GitHub sin pedirte contraseña. Se hace **una sola vez por computadora**.
+
+1. En RStudio ve a *Tools* > *Global Options* > *Git/SVN*.
+2. Si en *SSH key* no aparece ninguna llave, da clic en **Create SSH Key** > **Create**.
+3. Da clic en **View public key** y copia todo el texto.
+4. En GitHub ve a tu foto (arriba a la derecha) > *Settings* > *SSH and GPG keys* > **New SSH key**. Ponle un título (por ejemplo, "Mi laptop"), pega la llave y da clic en **Add SSH key**.
+5. Comprueba la conexión en la Terminal de RStudio:
+
+   ```bash
+   ssh -T git@github.com
+   ```
+
+   La primera vez te preguntará si confías en el servidor: escribe `yes`. Debes ver un mensaje como `Hi usuario! You've successfully authenticated`.
+
+::: {.callout-note}
+Puedes revisar este proceso con más detalle en [Conectar a GitHub con SSH](https://eveliacoss.github.io/Workshop_GitGithub2025/Parte1.html).
+:::
+
+## Paquetes de R 📚
+
+| Paquete | Para qué sirve |
+|---|---|
+| [rmarkdown](https://rmarkdown.rstudio.com/articles_intro.html) | Convierte documentos `.Rmd` en HTML |
+| [postcards](https://github.com/seankross/postcards) | Plantillas de página web personal |
+| [fontawesome](https://rstudio.github.io/fontawesome/) | Íconos para tus botones ([catálogo](https://fontawesome.com/icons)) |
+| [pagedown](https://github.com/rstudio/pagedown), [datadrivencv](https://nickstrayer.me/datadrivencv/) | (Opcional) Crear tu CV en R |
+| [devtools](https://devtools.r-lib.org/) | (Opcional) Instalar paquetes desde GitHub |
+
+```r
+install.packages(c("rmarkdown", "postcards", "fontawesome"))
+
+# Solo si vas a crear tu CV en R
+install.packages("devtools")
+devtools::install_github("rstudio/pagedown")
+devtools::install_github("nstrayer/datadrivencv")
+```
+
+::: {.callout-tip}
+## Lista de verificación
+
+- [ ] Tengo cuenta de GitHub.
+- [ ] `git --version` funciona en la Terminal de RStudio.
+- [ ] Configuré mi nombre y correo en Git.
+- [ ] `ssh -T git@github.com` me saluda con mi usuario.
+- [ ] Instalé `rmarkdown`, `postcards` y `fontawesome`.
+:::

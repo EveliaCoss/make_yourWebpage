@@ -1,0 +1,76 @@
+# Tu página de inicio en GitHub
+
+Tu perfil de GitHub (`github.com/usuario`) puede mostrar una presentación personal. Esa presentación es el `README.md` de un repositorio especial que se llama **igual que tu usuario**.
+
+## Actividad 1: miniresumen personal y foto {#actividad-1-miniresumen-personal-y-foto}
+
+::: {.callout-note}
+## Actividad
+
+- Escribe un **miniresumen** en texto plano sobre ti, de 5 a 10 líneas.
+- Puedes usar [emojis](https://gist.github.com/rxaviers/7360908) para representar tus gustos, intereses o personalidad.
+- El texto debe incluir:
+  - Tus intereses académicos o personales.
+  - Qué te gusta hacer en tu tiempo libre.
+  - Qué te motiva a aprender ciencia o programación.
+  - Algún dato curioso o divertido sobre ti.
+- Elige una **foto** tuya (`.jpg` o `.png`). Súbela también como foto de perfil en GitHub: *Settings* > *Public profile* > *Profile picture*.
+
+Puedes aprender a hacer esta actividad paso a paso con este [tutorial](https://eveliacoss.github.io/LCG2026_Buenas_practicas_presentacion_S4/Dia1_BuenasPracticas.html?panelset_002=repositorios-acad%25C3%25A9micos-y-cient%25C3%25ADficos2#38).
+:::
+
+Usarás este mismo texto y esta foto en tu página web ([capítulo de postcards](pagina-web.qmd)).
+
+![](figures/EveliaCoss_profile.png)
+
+## Crear el README de perfil
+
+::: {.callout-note}
+## Actividad
+
+1. En GitHub, crea un repositorio **con el mismo nombre que tu usuario**. Ejemplo: si tu usuario es `EveliaCoss`, el repositorio se llama `EveliaCoss` y queda en <https://github.com/EveliaCoss/EveliaCoss>. GitHub te avisará que es un repositorio especial ✨.
+2. Hazlo **público** y marca **Add a README**. Da clic en **Create repository**.
+3. El README ya trae una plantilla. Edítala (ícono del lápiz ✏️) con tu miniresumen y adáptala a tu gusto. Termina con **Commit changes**.
+4. Visualiza cómo cambia tu página de inicio en GitHub.
+:::
+
+![](figures/EveliaCoss_inciio.jpg)
+
+### Markdown básico
+
+El README se escribe en **Markdown**, el mismo formato que usarás en tu página web:
+
+```markdown
+# Hola, soy Evelia 👋
+
+Me interesan la **regulación génica** y la *bioinformática* 🧬.
+
+- 🔭 Trabajo en ...
+- 🌱 Estoy aprendiendo ...
+- 📫 Contacto: [LinkedIn](https://www.linkedin.com/in/tu_usuario/)
+
+![foto](https://github.com/usuario.png)
+```
+
+| Escribes | Obtienes |
+|---|---|
+| `# Título` | Encabezado grande (`##`, `###` para niveles menores) |
+| `**negritas**` | **negritas** |
+| `*cursivas*` | *cursivas* |
+| `[texto](https://...)` | Un enlace |
+| `- elemento` | Una lista |
+| `![texto](imagen.png)` | Una imagen |
+
+::: {.callout-tip}
+El [GitHub Profile README Generator](https://rahuldkjain.github.io/gh-profile-readme-generator/) genera un README con íconos y estadísticas: llena el formulario y copia el resultado.
+:::
+
+## Edita tu página de inicio desde R
+
+::: {.callout-note}
+## Actividad
+
+1. Clona en RStudio el repositorio con el nombre de tu usuario (ejemplo: [EveliaCoss/EveliaCoss](https://github.com/EveliaCoss/EveliaCoss)) siguiendo [GitHub primero, RStudio después](git-rstudio.qmd#github-primero-rstudio-después).
+2. Abre `README.md`, haz cambios y súbelos a GitHub: *Pull* > *Staged* > *Commit* > *Push*.
+3. Visualiza cómo cambia tu página de inicio en GitHub.
+:::

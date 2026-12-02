@@ -1,0 +1,29 @@
+project:
+  type: book
+
+book:
+  title: "Crea tu página web en R"
+  subtitle: "GitHub, GitHub Pages y R Markdown con postcards"
+  author: "Dra. Evelia Coss"
+  repo-url: https://github.com/EveliaCoss/make_yourWebpage
+  repo-subdir: libro
+  repo-actions: [edit, issue]
+  chapters:
+    - index.qmd
+    - requisitos.qmd
+    - git-rstudio.qmd
+    - perfil.qmd
+    - github-pages.qmd
+    - cv.qmd
+    - pagina-web.qmd
+    - errores.qmd
+    - referencias.qmd
+
+lang: es
+engine: markdown
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true

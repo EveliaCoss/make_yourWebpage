@@ -1,0 +1,60 @@
+# Tu dominio con GitHub Pages
+
+[GitHub Pages](https://pages.github.com/) publica gratis como página web los archivos HTML de un repositorio. Hay dos tipos de sitio:
+
+| Tipo | Repositorio | Dirección |
+|---|---|---|
+| **De usuario** (tu dominio) | `usuario.github.io` | `https://usuario.github.io/` |
+| **De proyecto** | cualquier otro, por ejemplo `CV` | `https://usuario.github.io/CV/` |
+
+Cada cuenta tiene **un solo** sitio de usuario y tantos sitios de proyecto como quiera. Este mismo libro es un sitio de proyecto.
+
+## Actividad 2: crear tu dominio
+
+::: {.callout-note}
+## Actividad
+
+1. Desde tu inicio de GitHub crea un nuevo repositorio llamado `usuario.github.io`, sin espacios y cambiando `usuario` por tu nombre de usuario. Ejemplo: `EveliaCoss.github.io`.
+
+   ![](figures/repositorio.webp)
+
+2. Hazlo **público** 🔓.
+3. Agrega un README (opcional).
+4. Da clic en **Create repository**.
+5. Ve a **Settings** ⚙️ > **Pages** (menú de la izquierda). Aquí encontrarás el URL de tu sitio web.
+:::
+
+![](figures/EveliaCoss_webpages_config.png)
+
+## Activar GitHub Pages
+
+Si en *Settings* > *Pages* tu sitio todavía no aparece publicado:
+
+1. En *Build and deployment* > *Source* elige **Deploy from a branch**.
+2. En *Branch* cambia *None* por **main** y la carpeta **/(root)** 📂.
+3. Da clic en **Save**.
+
+![](figures/branch.png)
+
+Actualiza la página y ten paciencia: a veces GitHub tarda unos minutos. Cuando esté listo verás el URL de tu sitio, por ejemplo `https://eveliacoss.github.io/` pero con tu usuario.
+
+![](figures/dominio.png)
+
+Tu repositorio mostrará este símbolo con palomita verde, que confirma que tienes una página web en GitHub. También puedes seguir el avance en la pestaña **Actions** (*pages build and deployment*).
+
+![](figures/logo_githubpages.png)
+
+::: {.callout-tip}
+Mientras el repositorio solo tenga un README, tu sitio mostrará ese README. En el [capítulo de postcards](pagina-web.qmd) lo reemplazarás con tu página web (`index.html`).
+:::
+
+## Tus dos repositorios
+
+::: {.callout-important}
+En este punto debes tener **dos repositorios**:
+
+- **`usuario/usuario`** (ej. `EveliaCoss/EveliaCoss`): el README de tu página de inicio.
+- **`usuario/usuario.github.io`** (ej. `EveliaCoss/EveliaCoss.github.io`): tu dominio para sitios web.
+:::
+
+![](figures/EveliaCoss_repositorios.png)

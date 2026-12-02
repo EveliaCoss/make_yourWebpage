@@ -1,0 +1,156 @@
+# Tu página web con postcards
+
+Ahora vas a convertir tu dominio `usuario.github.io` en tu página web personal, usando **R Markdown** y el paquete [postcards](https://github.com/seankross/postcards).
+
+::: {.callout-tip}
+## Página web de ejemplo
+
+Resultado: <https://eveliacoss.github.io/make_yourWebpage/ejemplo/>
+
+Código: [`ejemplo/index.Rmd`](https://github.com/EveliaCoss/make_yourWebpage/blob/main/ejemplo/index.Rmd)
+:::
+
+## ¿Qué es un archivo R Markdown?
+
+Un archivo `.Rmd` tiene tres partes:
+
+1. **YAML**: el encabezado entre `---`. Define el título, la foto, los botones y la plantilla.
+2. **Texto en Markdown**: el contenido de la página (lo que aprendiste en [Markdown básico](perfil.qmd#markdown-básico)).
+3. **Bloques de código R** (*chunks*): código que se ejecuta al renderizar.
+
+Al dar clic en **Knit**, R ejecuta el código y convierte todo en un archivo `.html`.
+
+## Paso 1: abre tu dominio en RStudio
+
+1. Clona el repositorio `usuario.github.io` como nuevo proyecto ([GitHub primero, RStudio después](git-rstudio.qmd#github-primero-rstudio-después)).
+2. Copia tu **foto** dentro de esa carpeta. Usa un nombre sin espacios ni acentos, por ejemplo `foto.jpg`.
+
+## Paso 2: crea el archivo `index.Rmd`
+
+Tienes dos opciones:
+
+- **Desde la plantilla de postcards:** *File* > *New File* > *R Markdown...* > *From Template* > elige una plantilla de **postcards** > **OK**. Guárdalo en la carpeta del proyecto con el nombre **`index.Rmd`**.
+- **Desde el ejemplo:** descarga [`ejemplo/index.Rmd`](https://github.com/EveliaCoss/make_yourWebpage/blob/main/ejemplo/index.Rmd) (botón *Download raw file*) y guárdalo en la carpeta del proyecto.
+
+::: {.callout-important}
+El archivo debe llamarse **`index.Rmd`**: al renderizarlo genera `index.html`, la página que GitHub Pages muestra por defecto.
+:::
+
+## Paso 3: edita el YAML
+
+Este es el YAML de la página de ejemplo:
+
+```yaml
+---
+title: "Evelia Coss"
+image: "yo_azul.jpg"
+links:
+  - label: '`r fontawesome::fa(name = "linkedin", fill = "steelblue")` LinkedIn'
+    url: "https://www.linkedin.com/in/evelia-lorena-coss-navarrete-562226229/"
+  - label: '`r fontawesome::fa(name = "twitter", fill = "steelblue")` Twitter'
+    url: "https://twitter.com/EveliaCoss/"
+  - label: '`r fontawesome::fa(name = "github", fill = "steelblue")` Github'
+    url: "https://github.com/EveliaCoss/"
+  - label: '`r fontawesome::fa(name = "researchgate", fill = "steelblue")` ResearchGate'
+    url: https://www.researchgate.net/profile/Evelia-Coss-Navarrete
+  - label: '`r fontawesome::fa(name = "envelope", fill = "steelblue")` Mail'
+    url: "mailto:ecossnav@gmail.com"
+  - label: '`r fontawesome::fa(name = "user", fill = "steelblue")` CV'
+    url: "https://eveliacoss.github.io/CV/cv_ECoss.html"
+output:
+  postcards::jolla
+---
+```
+
+Campos por cambiar:
+
+- ☑️ **`title`**: tu nombre entre comillas.
+- ☑️ **`image`**: el nombre de tu foto con su extensión, exactamente igual que el archivo (mayúsculas incluidas).
+- ☑️ **`links`**: cada elemento que empieza con `- label:` es un botón.
+  - En `label`, cambia el ícono (`name`) y el texto que aparece después.
+  - En `url`, pon tu enlace. Para correo usa `mailto:tu_correo@ejemplo.com`.
+  - Borra los botones que no uses y copia un bloque completo (`label` + `url`) para agregar otro.
+- ☑️ **`output`**: la plantilla (ver abajo).
+
+El botón **CV** enlaza al CV que publicaste en el [capítulo del CV](cv.qmd). Si no tienes CV, borra ese bloque.
+
+::: {.callout-warning}
+## Cuida la indentación
+
+En YAML los espacios importan. `- label:` va con 2 espacios y `url:` con 4, alineado con `label`. No uses tabuladores.
+:::
+
+### Íconos
+
+`fontawesome::fa(name = "github", fill = "steelblue")` dibuja un ícono. Cambia `name` por cualquier ícono del [catálogo de Font Awesome](https://fontawesome.com/icons) y `fill` por un color (`"steelblue"`, `"black"`, `"#6f42c1"`...). Algunos útiles:
+
+| `name` | Para |
+|---|---|
+| `"github"` | GitHub |
+| `"linkedin"` | LinkedIn |
+| `"x-twitter"` o `"twitter"` | X / Twitter |
+| `"orcid"` | ORCID |
+| `"researchgate"` | ResearchGate |
+| `"envelope"` | Correo |
+| `"user"` | CV |
+
+### Plantillas
+
+Cambia `output` para elegir el diseño. Míralas en el [repositorio de postcards](https://github.com/seankross/postcards).
+
+| `output` |
+|---|
+| `postcards::jolla` |
+| `postcards::jolla_blue` |
+| `postcards::trestles` |
+| `postcards::onofre` |
+| `postcards::solana` |
+
+## Paso 4: escribe tu contenido
+
+Debajo del YAML va el contenido de tu página. Pega tu miniresumen ([Actividad 1](perfil.qmd#actividad-1-miniresumen-personal-y-foto)) y agrega secciones. El ejemplo usa encabezados `####` en negritas:
+
+````markdown
+```{{r load_packages, message=FALSE, warning=FALSE, include=FALSE}}
+library(fontawesome)
+```
+
+#### **Bio**
+
+Me interesan la regulación génica y la bioinformática 🧬...
+
+#### **Educación**
+
+**Licenciatura en ...** | Universidad | 2024 - presente
+
+#### **Experiencia**
+
+Miembro de [R-Ladies Morelia](https://www.facebook.com/profile.php?id=100093337606435) ...
+````
+
+El bloque `{r ...}` carga `fontawesome`; `include=FALSE` evita que el código aparezca en la página.
+
+## Paso 5: renderiza
+
+1. Da clic en **Knit** (o `Ctrl/Cmd + Shift + K`).
+2. RStudio genera `index.html` y abre una vista previa. Revisa tu foto, tus botones y tus enlaces.
+3. Si algo falla, lee el mensaje de la pestaña *Render* y revisa [Errores comunes](errores.qmd).
+
+## Paso 6: publica
+
+1. En la pestaña **Git**, haz *Pull*.
+2. Marca en *Staged*: `index.Rmd`, `index.html` y tu foto.
+3. *Commit* con un mensaje como "Creo mi página web" > *Push*.
+4. Espera unos minutos (revisa la pestaña *Actions* en GitHub) y abre `https://usuario.github.io/` 🎉
+
+## Actualizar tu página
+
+Cada vez que quieras cambiar algo repite el ciclo:
+
+```
+Pull ──► editar index.Rmd ──► Knit ──► Commit ──► Pull ──► Push
+```
+
+::: {.callout-important}
+Sube siempre **el `index.html` nuevo**: GitHub Pages muestra el HTML, no el `.Rmd`. Si solo subes el `.Rmd`, tu página no cambiará.
+:::

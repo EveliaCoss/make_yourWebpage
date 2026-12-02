@@ -1,0 +1,42 @@
+# Errores comunes
+
+| Problema | Solución |
+|---|---|
+| La página sale en blanco o con error **404** | Confirma que `index.html` está en la raíz de la rama `main` y que *Settings* > *Pages* apunta a `main` / `/(root)`. Revisa el despliegue en la pestaña *Actions*. Espera unos minutos y recarga sin caché (`Ctrl/Cmd + Shift + R`). |
+| Mi página sigue mostrando el README | Falta subir `index.html`, o se llama distinto (por ejemplo `Index.html`). |
+| No aparece mi foto | El nombre en `image:` debe coincidir exactamente (mayúsculas y extensión) con el archivo, y la foto debe estar en la misma carpeta que `index.Rmd`. |
+| Knit falla con `there is no package called 'postcards'` | Instala el paquete: `install.packages("postcards")`. |
+| Knit falla con un error de YAML (`Error in yaml::yaml.load`) | Revisa comillas sin cerrar e indentación. Usa espacios, no tabuladores. |
+| No veo la pestaña *Git* en RStudio | Abre el proyecto (`.Rproj`), no solo el archivo. Verifica que Git esté configurado en *Tools* > *Global Options* > *Git/SVN*. |
+| Push rechazado (`rejected`, `fetch first`) | Haz *Pull* primero y vuelve a hacer *Push*. |
+| `Permission denied (publickey)` | Tu llave SSH no está en GitHub. Repite [Conectar RStudio con GitHub por SSH](requisitos.qmd#conectar-rstudio-con-github-por-ssh). |
+| GitHub pide usuario y contraseña | Clonaste con HTTPS. Clona de nuevo con la dirección SSH (`git@github.com:...`). |
+
+## Conflictos de fusión (*merge conflicts*)
+
+Si editaste el mismo archivo en GitHub y en RStudio, al hacer *Pull* Git puede no saber qué versión conservar. Marca el conflicto dentro del archivo así:
+
+```
+<<<<<<< HEAD
+Tu versión local
+=======
+La versión de GitHub
+>>>>>>> 1a2b3c4
+```
+
+Para resolverlo:
+
+1. Deja el texto que quieres conservar y borra las líneas `<<<<<<<`, `=======` y `>>>>>>>`.
+2. Guarda el archivo, márcalo en *Staged*, haz *Commit* y luego *Push*.
+
+Para evitarlos: haz *Pull* antes de empezar a trabajar y edita en un solo lugar (GitHub **o** RStudio).
+
+![](figures/github_mergeconflic.png)
+
+Imagen tomada de [Allison Horst](https://allisonhorst.com/git-github).
+
+::: {.callout-tip}
+## Oh Shit, Git!?!
+
+En [Oh Shit, Git!?!](https://ohshitgit.com/) aprendes a resolver los errores más comunes de Git.
+:::

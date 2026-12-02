@@ -1,0 +1,50 @@
+# Bienvenida {.unnumbered}
+
+En este libro vas a crear, paso a paso, tu presencia profesional en internet usando **R**, **RStudio**, **Git** y **GitHub**. Al terminar tendrás:
+
+1. 🏠 Una **página de inicio en GitHub**: el README que aparece en tu perfil (`github.com/usuario`).
+2. 🌐 Un **dominio gratuito** con GitHub Pages: `https://usuario.github.io/`.
+3. 🎨 Tu **página web personal** hecha con R Markdown y el paquete `postcards`, publicada en ese dominio.
+4. 📄 (Opcional) Tu **CV en R**, enlazado desde tu página web.
+
+::: {.callout-tip}
+## Página web de ejemplo
+
+Este es el resultado que vamos a construir: <https://eveliacoss.github.io/make_yourWebpage/ejemplo/>
+
+Su código fuente (`index.Rmd`) está en la carpeta [`ejemplo/`](https://github.com/EveliaCoss/make_yourWebpage/tree/main/ejemplo) del repositorio.
+:::
+
+<iframe src="ejemplo/index.html" width="100%" height="600" style="border: 1px solid #ddd; border-radius: 8px;"></iframe>
+
+## Flujo de trabajo
+
+```
+Requisitos ──► Git + RStudio ──► README de perfil ──► Dominio (GitHub Pages) ──► Página web (postcards)
+                                                                └──► CV (opcional) ──┘
+```
+
+| Capítulo | Qué harás |
+|---|---|
+| [Requisitos](requisitos.qmd) | Instalar R, RStudio, Git y conectar RStudio con GitHub por SSH |
+| [Git y GitHub desde RStudio](git-rstudio.qmd) | Clonar repositorios y hacer commit, pull y push |
+| [Tu página de inicio en GitHub](perfil.qmd) | Escribir tu miniresumen y crear tu README de perfil |
+| [Tu dominio con GitHub Pages](github-pages.qmd) | Crear el repositorio `usuario.github.io` |
+| [Tu CV en R](cv.qmd) | (Opcional) Publicar tu CV como página web |
+| [Tu página web con postcards](pagina-web.qmd) | Crear, personalizar y publicar tu página |
+| [Errores comunes](errores.qmd) | Resolver los problemas más frecuentes |
+
+## Antes de la clase
+
+Trae:
+
+- ✅ Tu GitHub sincronizado con RStudio (ver [Requisitos](requisitos.qmd)).
+- ✅ Una **foto** tuya.
+- ✅ Tu **miniresumen** de 5 a 10 líneas (ver [Actividad 1](perfil.qmd#actividad-1-miniresumen-personal-y-foto)).
+
+## Material complementario
+
+- 📹 [Video explicativo](https://drive.google.com/file/d/1TAgaQlp3EzN5pwZdLfwKPP3vz2EDwkva/view?usp=sharing).
+- 📚 [Libro del Taller de Cómputo 2026](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/).
+
+Hecho con amor 💜 · Dra. Evelia Coss
