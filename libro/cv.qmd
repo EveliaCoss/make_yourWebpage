@@ -1,0 +1,26 @@
+# Tu CV en R (opcional)
+
+Si quieres un botón con tu CV en tu página web, primero publícalo como un sitio de proyecto de GitHub Pages.
+
+## Crear el CV
+
+Sigue las instrucciones de [Make_yourCV](https://github.com/EveliaCoss/Make_yourCV) o el [video](https://drive.google.com/file/d/1TAgaQlp3EzN5pwZdLfwKPP3vz2EDwkva/view?usp=sharing) 📹. Usa los paquetes `pagedown` y `datadrivencv` (ver [Requisitos](requisitos.qmd#paquetes-de-r)).
+
+## Publicar el CV
+
+1. Crea un repositorio **público** llamado `CV`.
+2. Actívale GitHub Pages igual que a tu dominio: *Settings* > *Pages* > *Deploy from a branch* > **main** > **/(root)** > **Save** (ver [Activar GitHub Pages](github-pages.qmd#activar-github-pages)).
+3. Clónalo en RStudio, copia ahí los archivos de tu CV y súbelos (*Staged* > *Commit* > *Pull* > *Push*). Como mínimo:
+
+   - ✅ `cached_positions.rds`
+   - ✅ `cv_usuario.html`: el archivo renderizado.
+   - ✅ `cv_usuario.rmd`: editado por ti.
+   - ✅ `cv_printing_functions.R`
+   - ✅ `render_cv.R`: editado por ti.
+   - 🔲 `paquetes.R`: solo trae la lista de paquetes (no es indispensable).
+
+   ![](figures/files.png)
+
+Tu CV quedará en `https://usuario.github.io/CV/cv_usuario.html`. Guarda esa dirección: la usarás en el botón **CV** de tu página web.
+
+En [EveliaCoss/CV](https://github.com/EveliaCoss/CV) encuentras el ejemplo de mis archivos.

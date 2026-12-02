@@ -1,0 +1,13 @@
+# Referencias {.unnumbered}
+
+- Libro del curso: [Taller de Cómputo 2026](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/), capítulos [Actividad 1 y 2](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/s5_actividades1y2.html) y [Resumen y Práctica Final](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/cap23.html).
+- [Creación de un sitio de GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+- [GitHub Profile README Generator](https://rahuldkjain.github.io/gh-profile-readme-generator/)
+- [postcards](https://github.com/seankross/postcards), de Sean Kross.
+- La página de ejemplo se basó en la de [Mónica Padilla](https://github.com/mpadilla905/mpadilla905.github.io).
+- Evelia Coss: [Workshop sobre Git / GitHub 2025](https://eveliacoss.github.io/Workshop_GitGithub2025/)
+- Evelia Coss: [Make_yourCV](https://github.com/EveliaCoss/Make_yourCV)
+- Haydeé Peruyero: [Cómputo científico para el análisis de datos](https://haydeeperuyero.github.io/Computo_Cientifico/)
+- Alejandra Medina: [Control de versiones con GitHub y RStudio](https://comunidadbioinfo.github.io/cdsb2023/control-de-versiones-con-github-y-rstudio.html)
+- [Oh Shit, Git!?!](https://ohshitgit.com/)
+- [Lista de emojis para Markdown](https://gist.github.com/rxaviers/7360908)

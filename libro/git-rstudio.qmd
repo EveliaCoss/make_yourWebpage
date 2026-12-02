@@ -1,0 +1,89 @@
+# Git y GitHub desde RStudio
+
+## Conceptos básicos
+
+- **Repositorio**: una carpeta de proyecto cuyo historial de cambios registra Git.
+- **Local y remoto**: tu copia **local** vive en tu computadora; la copia **remota** vive en GitHub. Las sincronizas con *pull* y *push*.
+- **Commit**: una "fotografía" de tus cambios con un mensaje que los describe.
+- **Rama** (*branch*): una línea de trabajo. En este libro siempre usaremos `main`.
+
+[![](https://neurathsboat.blog/post/git-intro/featured.png)](https://neurathsboat.blog/post/git-intro/)
+
+## Comandos usados en GitHub y RStudio
+
+| Comando | Qué hace | En RStudio (pestaña *Git*) |
+|---|---|---|
+| `git status` | Revisa el estado del proyecto | Lista de archivos modificados |
+| `git add` | Agrega cambios para el siguiente commit | Casilla de la columna *Staged* |
+| `git commit` | Comenta (guarda) los cambios | Botón *Commit* |
+| `git checkout` | Regresa cambios o cambia de rama | Menú de ramas |
+| `git pull` | Actualiza tu copia local desde el repositorio remoto | Flecha **azul** ⬇️ |
+| `git push` | Sube tu contenido al repositorio remoto | Flecha **verde** ⬆️ |
+
+`git pull` y `git push` **sincronizan y actualizan el contenido de un repositorio**.
+
+## GitHub primero, RStudio después
+
+La forma más sencilla de trabajar es **crear el repositorio en GitHub y después clonarlo en RStudio**.
+
+1. En GitHub, abre tu repositorio, da clic en el botón verde **Code**, elige la pestaña **SSH** y copia la dirección. Se ve así: `git@github.com:mi_usuario/mi_repositorio.git`.
+2. En RStudio: *File* > *New Project* > *Version Control* > *Git*.
+3. Pega la dirección en *Repository URL*. En *Create project as subdirectory of* elige dónde guardar la carpeta.
+4. Da clic en **Create Project**.
+
+Esto genera:
+
+- Un directorio nuevo con los archivos del repositorio.
+- Un repositorio Git enlazado al repositorio de GitHub.
+- Un proyecto de RStudio (archivo `.Rproj`).
+
+Así ya no necesitas configurar remotos de Git ni rastrear ramas desde la línea de comandos.
+
+::: {.callout-note}
+Si usas la dirección **HTTPS** (`https://github.com/...`), GitHub te pedirá un *token* en lugar de tu contraseña. Con SSH no necesitas nada más.
+:::
+
+## El panel Git de RStudio
+
+Al abrir el proyecto aparece la pestaña **Git** (normalmente arriba a la derecha). Cada archivo modificado muestra un estado:
+
+| Ícono | Significado |
+|---|---|
+| `M` | *Modified*: el archivo cambió |
+| `A` | *Added*: archivo nuevo, ya agregado |
+| `D` | *Deleted*: archivo borrado |
+| `?` | Archivo nuevo que Git todavía no sigue |
+
+## Commit, pull y push en RStudio
+
+[![](https://comunidadbioinfo.github.io/cdsb2023/img/gitrstudio_comment.png)](https://comunidadbioinfo.github.io/cdsb2023/control-de-versiones-con-github-y-rstudio.html)
+
+1. Con la **flecha azul** haces `pull`. **RECUERDA HACERLO ANTES DE HACER UN PUSH**.
+2. Marca con una palomita las cajas blancas de la columna *Staged* de los archivos que quieres subir.
+3. Da clic en **Commit**; se abre la siguiente ventana. Escribe en *Commit message* un mensaje que describa tus cambios.
+
+![](https://comunidadbioinfo.github.io/cdsb2023/img/gitrstudio_push.png)
+
+4. Vuelve a dar clic en **Commit** y termina con **Push** (flecha **verde**).
+5. Recarga tu repositorio en GitHub: verás tus cambios y tu mensaje.
+
+El ciclo completo, cada vez que trabajes, es:
+
+```
+Pull ──► editar ──► Staged ──► Commit ──► Pull ──► Push
+```
+
+El mismo ciclo desde la Terminal:
+
+```bash
+git pull
+git add README.md
+git commit -m "Agrego mi miniresumen"
+git push
+```
+
+::: {.callout-tip}
+## Buenos mensajes de commit
+
+Escribe mensajes cortos que expliquen **qué** cambiaste: "Agrego mi foto", "Corrijo enlace de LinkedIn". Evita "cambios" o "asdf": dentro de unos meses no sabrás qué hiciste.
+:::
